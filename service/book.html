@@ -3,27 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Бронирование услуги - AutoSalon</title>
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <style>
-    body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); background-attachment: fixed; }
-    .form-container { max-width: 600px; margin: 0 auto; background: white; padding: 2rem; border-radius: 16px; }
-    .form-group { margin-bottom: 1.5rem; }
-    .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #2c3e50; }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 0.8rem; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem; }
-    .form-group textarea { resize: vertical; min-height: 100px; }
-  </style>
+  <title>Запись на сервис - AutoSalon</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
   <header class="header">
     <div class="header-content">
-      <div class="logo"><h1>🚗 AutoSalon</h1></div>
+      <div class="logo"><h1>AutoSalon</h1></div>
       <nav class="nav">
         <ul>
-          <li><a href="../index.html">Главная</a></li>
-          <li><a href="../catalog/">Каталог</a></li>
-          <li><a href="./">Сервис</a></li>
-          <li><a href="../order/checkout.html">Оформить заказ</a></li>
+          <li><a href="/index.html">Главная</a></li>
+          <li><a href="/catalog/index.html">Каталог</a></li>
+          <li><a href="/service/book.html">Сервис</a></li>
+          <li><a href="/order/checkout.html">Оформить заказ</a></li>
         </ul>
       </nav>
     </div>
@@ -32,51 +24,53 @@
   <main>
     <section class="section">
       <div class="container">
-        <h2 class="section-title">⚙️ Бронирование услуги</h2>
-        
-        <div class="form-container">
-          <form action="booking" method="POST">
-            <div class="form-group">
-              <label>ФИО</label>
-              <input type="text" name="name" required>
-            </div>
-            <div class="form-group">
-              <label>Телефон</label>
-              <input type="tel" name="phone" required>
-            </div>
-            <div class="form-group">
-              <label>Email</label>
-              <input type="email" name="email" required>
-            </div>
-            <div class="form-group">
-              <label>Модель автомобиля</label>
-              <input type="text" name="carModel">
-            </div>
-            <div class="form-group">
-              <label>Государственный номер</label>
-              <input type="text" name="licensePlate">
-            </div>
-            <div class="form-group">
-              <label>Тип услуги</label>
-              <select name="serviceType" required>
-                <option>Техническое обслуживание</option>
-                <option>Замена масла</option>
-                <option>Диагностика</option>
-                <option>Мойка</option>
-                <option>Продажа запчастей</option>
-                <option>Страховка</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label>Дата и время</label>
-              <input type="datetime-local" name="date" required>
-            </div>
-            <div class="form-group">
-              <label>Описание проблемы</label>
-              <textarea name="description"></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Записаться на сервис</button>
-          </form>
+        <div class="page-intro">
+          <span class="eyebrow">Сервисный центр</span>
+          <h1 class="page-title">Запись на обслуживание с прогнозом загрузки</h1>
+          <p class="section-subtitle">ИИ анализирует выбранную дату и подсказывает, когда лучше приехать, чтобы сократить ожидание.</p>
+        </div>
+
+        <div class="service-layout">
+          <div class="form-shell">
+            <div id="bookingMessage"></div>
+            <form id="bookingForm" class="stacked-form">
+              <div class="form-group">
+                <label for="bookingName">ФИО</label>
+                <input id="bookingName" type="text" name="name" required>
+              </div>
+              <div class="form-group">
+                <label for="bookingPhone">Телефон</label>
+                <input id="bookingPhone" type="tel" name="phone" required>
+              </div>
+              <div class="form-group">
+                <label for="bookingEmail">Email</label>
+                <input id="bookingEmail" type="email" name="email" required>
+              </div>
+              <div class="form-group">
+                <label for="bookingCarModel">Модель автомобиля</label>
+                <input id="bookingCarModel" type="text" name="carModel" placeholder="Например: Toyota Camry">
+              </div>
+              <div class="form-group">
+                <label for="bookingPlate">Госномер</label>
+                <input id="bookingPlate" type="text" name="licensePlate">
+              </div>
+              <div class="form-group">
+                <label for="bookingService">Тип услуги</label>
+                <select id="bookingService" name="serviceType" required></select>
+              </div>
+              <div class="form-group">
+                <label for="bookingDate">Дата и время</label>
+                <input id="bookingDate" type="datetime-local" name="date" required>
+              </div>
+              <div class="form-group">
+                <label for="bookingDescription">Описание задачи</label>
+                <textarea id="bookingDescription" name="description" placeholder="Что нужно сделать с автомобилем?"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Отправить запись</button>
+            </form>
+          </div>
+
+          <aside id="serviceAiPanel" class="sticky-column"></aside>
         </div>
       </div>
     </section>
@@ -84,10 +78,10 @@
 
   <footer class="footer">
     <div class="container">
-      <p>&copy; 2025 AutoSalon. Все права защищены.</p>
+      <p>&copy; 2026 AutoSalon. Все права защищены.</p>
     </div>
   </footer>
 
-  <script src="../assets/js/main.js"></script>
+  <script src="/assets/js/main.js"></script>
 </body>
 </html>

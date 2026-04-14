@@ -3,34 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Детали автомобиля - AutoSalon</title>
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <style>
-    body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); background-attachment: fixed; }
-    .car-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
-    .car-image { background: white; padding: 2rem; border-radius: 16px; display: flex; align-items: center; justify-content: center; }
-    .emoji-large { font-size: 200px; }
-    .car-info { background: white; padding: 2rem; border-radius: 16px; }
-    .price { color: #667eea; font-size: 2rem; font-weight: bold; margin: 1rem 0; }
-    .specs-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
-    .specs-table th, .specs-table td { padding: 0.8rem; text-align: left; border-bottom: 1px solid #eee; }
-    .specs-table th { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
-    .features { margin: 1.5rem 0; }
-    .features ul { list-style: none; padding: 0; }
-    .features li { padding: 0.5rem 0; }
-    @media (max-width: 768px) { .car-detail { grid-template-columns: 1fr; } }
-  </style>
+  <title>Карточка автомобиля - AutoSalon</title>
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
   <header class="header">
     <div class="header-content">
-      <div class="logo"><h1>🚗 AutoSalon</h1></div>
+      <div class="logo"><h1>AutoSalon</h1></div>
       <nav class="nav">
         <ul>
-          <li><a href="../index.html">Главная</a></li>
-          <li><a href="./">Каталог</a></li>
-          <li><a href="../service/book.html">Сервис</a></li>
-          <li><a href="../order/checkout.html">Оформить заказ</a></li>
+          <li><a href="/index.html">Главная</a></li>
+          <li><a href="/catalog/index.html">Каталог</a></li>
+          <li><a href="/service/book.html">Сервис</a></li>
+          <li><a href="/order/checkout.html">Оформить заказ</a></li>
         </ul>
       </nav>
     </div>
@@ -39,18 +24,19 @@
   <main>
     <section class="section">
       <div class="container">
-        <a href="./" style="margin-bottom: 1rem; display: inline-block; color: #667eea; text-decoration: none;">← Вернуться в каталог</a>
-        <div class="car-detail"></div>
+        <div data-car-detail class="car-detail-root">
+          <div class="empty-state">Загрузка карточки автомобиля...</div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container">
-      <p>&copy; 2025 AutoSalon. Все права защищены.</p>
+      <p>&copy; 2026 AutoSalon. Все права защищены.</p>
     </div>
   </footer>
 
-  <script src="../assets/js/main.js"></script>
+  <script src="/assets/js/main.js"></script>
 </body>
 </html>

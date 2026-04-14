@@ -4,32 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Оформление заказа - AutoSalon</title>
-  <link rel="stylesheet" href="../assets/css/style.css">
-  <style>
-    body { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); background-attachment: fixed; }
-    .checkout-container { display: grid; grid-template-columns: 1fr 300px; gap: 2rem; }
-    .form-section { background: white; padding: 2rem; border-radius: 16px; margin-bottom: 1.5rem; }
-    .form-section h3 { color: #667eea; margin-bottom: 1rem; }
-    .form-group { margin-bottom: 1rem; }
-    .form-group label { display: block; margin-bottom: 0.3rem; font-weight: 600; }
-    .form-group input, .form-group select { width: 100%; padding: 0.6rem; border: 2px solid #e0e0e0; border-radius: 8px; }
-    .summary { background: white; padding: 1.5rem; border-radius: 16px; height: fit-content; position: sticky; top: 100px; }
-    .summary h4 { margin-top: 0; }
-    .summary-item { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #eee; }
-    .summary-total { display: flex; justify-content: space-between; padding: 1rem 0; font-weight: bold; font-size: 1.1rem; color: #667eea; }
-    @media (max-width: 768px) { .checkout-container { grid-template-columns: 1fr; } .summary { position: static; } }
-  </style>
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
   <header class="header">
     <div class="header-content">
-      <div class="logo"><h1>🚗 AutoSalon</h1></div>
+      <div class="logo"><h1>AutoSalon</h1></div>
       <nav class="nav">
         <ul>
-          <li><a href="../index.html">Главная</a></li>
-          <li><a href="../catalog/">Каталог</a></li>
-          <li><a href="../service/book.html">Сервис</a></li>
-          <li><a href="./">Оформить заказ</a></li>
+          <li><a href="/index.html">Главная</a></li>
+          <li><a href="/catalog/index.html">Каталог</a></li>
+          <li><a href="/service/book.html">Сервис</a></li>
+          <li><a href="/order/checkout.html">Оформить заказ</a></li>
         </ul>
       </nav>
     </div>
@@ -38,97 +24,84 @@
   <main>
     <section class="section">
       <div class="container">
-        <h2 class="section-title">💳 Оформление заказа</h2>
-        
-        <div class="checkout-container">
-          <div>
-            <!-- Шаг 1: Личные данные -->
-            <div class="form-section">
-              <h3>📋 Шаг 1: Личные данные</h3>
-              <form action="order" method="POST">
-                <div class="form-group">
-                  <label>Имя</label>
-                  <input type="text" name="firstName" required>
-                </div>
-                <div class="form-group">
-                  <label>Фамилия</label>
-                  <input type="text" name="lastName" required>
-                </div>
-                <div class="form-group">
-                  <label>Email</label>
-                  <input type="email" name="email" required>
-                </div>
-                <div class="form-group">
-                  <label>Телефон</label>
-                  <input type="tel" name="phone" required>
-                </div>
-                <div class="form-group">
-                  <label>Паспортные данные</label>
-                  <input type="text" name="passportId" required>
-                </div>
+        <div class="page-intro">
+          <span class="eyebrow">Оформление сделки</span>
+          <h1 class="page-title">Покупка автомобиля с AI-подсказками</h1>
+          <p class="section-subtitle">Перед отправкой заказа вы увидите актуальную цену, отзывы и прогноз спроса по выбранной модели.</p>
+        </div>
 
-                <!-- Шаг 2: Адрес доставки -->
-                <h3 style="margin-top: 2rem;">🏠 Шаг 2: Адрес доставки</h3>
-                <div class="form-group">
-                  <label>Город</label>
-                  <input type="text" name="city" required>
-                </div>
-                <div class="form-group">
-                  <label>Улица</label>
-                  <input type="text" name="street" required>
-                </div>
-                <div class="form-group">
-                  <label>Номер квартиры</label>
-                  <input type="text" name="apartment">
-                </div>
-                <div class="form-group">
-                  <label>Почтовый индекс</label>
-                  <input type="text" name="postalCode" required>
-                </div>
+        <div class="checkout-layout">
+          <div class="form-shell">
+            <div id="orderMessage"></div>
+            <form id="orderForm" class="stacked-form">
+              <h2>Личные данные</h2>
+              <div class="form-group">
+                <label for="firstName">Имя</label>
+                <input id="firstName" type="text" name="firstName" required>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Фамилия</label>
+                <input id="lastName" type="text" name="lastName" required>
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" required>
+              </div>
+              <div class="form-group">
+                <label for="phone">Телефон</label>
+                <input id="phone" type="tel" name="phone" required>
+              </div>
+              <div class="form-group">
+                <label for="passportId">Паспортные данные</label>
+                <input id="passportId" type="text" name="passportId" required>
+              </div>
 
-                <!-- Шаг 3: Способ доставки -->
-                <h3 style="margin-top: 2rem;">🚚 Шаг 3: Способ доставки</h3>
-                <div style="margin-bottom: 1rem;">
-                  <label style="display: flex; align-items: center; margin-bottom: 0.5rem;">
-                    <input type="radio" name="deliveryMethod" value="pickup" required> Самовывоз
-                  </label>
-                  <label style="display: flex; align-items: center; margin-bottom: 0.5rem;">
-                    <input type="radio" name="deliveryMethod" value="home"> Доставка на дом
-                  </label>
-                  <label style="display: flex; align-items: center;">
-                    <input type="radio" name="deliveryMethod" value="regional"> Доставка по регионам
-                  </label>
-                </div>
+              <h2>Адрес доставки</h2>
+              <div class="form-group">
+                <label for="city">Город</label>
+                <input id="city" type="text" name="city" required>
+              </div>
+              <div class="form-group">
+                <label for="street">Улица</label>
+                <input id="street" type="text" name="street" required>
+              </div>
+              <div class="form-group">
+                <label for="apartment">Квартира / офис</label>
+                <input id="apartment" type="text" name="apartment">
+              </div>
+              <div class="form-group">
+                <label for="postalCode">Почтовый индекс</label>
+                <input id="postalCode" type="text" name="postalCode" required>
+              </div>
 
-                <!-- Шаг 4: Способ оплаты -->
-                <h3 style="margin-top: 2rem;">💰 Шаг 4: Способ оплаты</h3>
-                <div style="margin-bottom: 1rem;">
-                  <label style="display: flex; align-items: center; margin-bottom: 0.5rem;">
-                    <input type="radio" name="paymentMethod" value="card" required> Кредитная карта
-                  </label>
-                  <label style="display: flex; align-items: center; margin-bottom: 0.5rem;">
-                    <input type="radio" name="paymentMethod" value="transfer"> Банковский перевод
-                  </label>
-                  <label style="display: flex; align-items: center; margin-bottom: 0.5rem;">
-                    <input type="radio" name="paymentMethod" value="credit"> Кредит/Финансирование
-                  </label>
-                  <label style="display: flex; align-items: center;">
-                    <input type="radio" name="paymentMethod" value="cash"> Наличные
-                  </label>
-                </div>
+              <h2>Способ получения</h2>
+              <div class="option-group">
+                <label><input type="radio" name="deliveryMethod" value="pickup" required> Самовывоз</label>
+                <label><input type="radio" name="deliveryMethod" value="home"> Доставка на дом</label>
+                <label><input type="radio" name="deliveryMethod" value="regional"> Доставка по региону</label>
+              </div>
 
-                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem; margin-top: 1rem;">Оформить заказ</button>
-              </form>
-            </div>
+              <h2>Оплата</h2>
+              <div class="option-group">
+                <label><input type="radio" name="paymentMethod" value="card" required> Банковская карта</label>
+                <label><input type="radio" name="paymentMethod" value="transfer"> Перевод</label>
+                <label><input type="radio" name="paymentMethod" value="credit"> Кредит / лизинг</label>
+                <label><input type="radio" name="paymentMethod" value="cash"> Наличные</label>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Подтвердить заказ</button>
+            </form>
           </div>
 
-          <!-- Боковая панель с суммой -->
-          <div class="summary">
-            <h4>📦 Ваш заказ</h4>
-            <div id="orderSummary" style="min-height: 100px;">
-              <p style="color: #999;">Выберите автомобиль из каталога</p>
+          <aside class="summary-column">
+            <div class="summary">
+              <h3>Ваш заказ</h3>
+              <div id="orderSummary">
+                <div class="empty-state">Выберите автомобиль в каталоге.</div>
+              </div>
             </div>
-          </div>
+            <div id="checkoutAiSummary"></div>
+          </aside>
         </div>
       </div>
     </section>
@@ -136,29 +109,10 @@
 
   <footer class="footer">
     <div class="container">
-      <p>&copy; 2025 AutoSalon. Все права защищены.</p>
+      <p>&copy; 2026 AutoSalon. Все права защищены.</p>
     </div>
   </footer>
 
-  <script src="../assets/js/main.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const selectedCar = JSON.parse(localStorage.getItem('selectedCar') || '{}');
-      const summary = document.getElementById('orderSummary');
-      
-      if (selectedCar.id) {
-        summary.innerHTML = `
-          <div class="summary-item">
-            <span>${selectedCar.model}</span>
-            <span>$${selectedCar.price.toLocaleString()}</span>
-          </div>
-          <div class="summary-total">
-            <span>Итого:</span>
-            <span>$${selectedCar.price.toLocaleString()}</span>
-          </div>
-        `;
-      }
-    });
-  </script>
+  <script src="/assets/js/main.js"></script>
 </body>
 </html>
